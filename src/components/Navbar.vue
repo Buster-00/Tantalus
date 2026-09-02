@@ -1,10 +1,10 @@
 <template>
   <div
     ref="navContainerRef"
-    class="fixed inset-x-0 top-0 z-50 border-b bg-background/80 backdrop-blur-md transition-all duration-300"
+    class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
   >
     <div
-      class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
+      class="flex h-16 px-4 py-10 justify-between"
     >
       <!-- Left section -->
       <div class="flex items-center gap-4">
@@ -23,7 +23,7 @@
             v-for="(item, index) in navItems"
             :key="index"
             :to="item.to"
-            class="text-sm font-medium text-foreground/70 transition-colors hover:text-foreground"
+            class="text-sm font-medium text-foreground/100 transition-colors hover:text-foreground"
           >
             {{ item.label }}
           </router-link>
