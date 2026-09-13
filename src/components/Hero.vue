@@ -29,7 +29,7 @@
             </p>
           </div>
 
-          <div class="mb-10 w-full px-80 -translate-x-[10%]">
+          <div class="mb-10 w-full -translate-x-[0%]">
             <Button
               id="watch-trailer"
               title="窥视内心"

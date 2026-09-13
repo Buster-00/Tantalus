@@ -3,8 +3,9 @@
     ref="navContainerRef"
     class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
   >
+    <!--Navigation bar  -->
     <div
-      class="flex h-16 px-4 py-10 justify-between"
+      class="flex h-16 px-4 py-5 justify-between"
     >
       <!-- Left section -->
       <div class="flex items-center gap-4">
@@ -16,18 +17,6 @@
         >
           <Icon icon="lucide:home" class="h-4 w-4" />
         </router-link>
-
-        <!-- Desktop Nav -->
-        <div class="hidden md:flex items-center gap-6">
-          <router-link
-            v-for="(item, index) in navItems"
-            :key="index"
-            :to="item.to"
-            class="text-sm font-medium text-foreground/100 transition-colors hover:text-foreground"
-          >
-            {{ item.label }}
-          </router-link>
-        </div>
       </div>
 
       <!-- Right section -->
@@ -95,43 +84,14 @@
         </template>
         <template v-else>
           <div class="hidden md:flex items-center gap-2">
-            <Button variant="ghost" as-child class="text-foreground">
+            <div variant="ghost" as-child class="text-foreground">
               <router-link to="/login">登录</router-link>
-            </Button>
-            <Button as-child>
+            </div>
+            <div as-child class="ml-2">
               <router-link to="/register">注册</router-link>
-            </Button>
-          </div>
-        </template>
-
-        <!-- Audio indicator -->
-        <Button
-          variant="ghost"
-          size="icon"
-          class="relative text-foreground"
-          @click="toggleAudioIndicator"
-        >
-          <audio
-            ref="audioElementRef"
-            class="hidden"
-            src="/audio/loop.mp3"
-            loop
-          />
-          <div v-if="isIndicatorActive">
-            <div class="flex items-end gap-[2px] h-4">
-              <div
-                v-for="bar in 4"
-                :key="bar"
-                class="w-[2px] rounded-full transition-all"
-                :class="isIndicatorActive ? 'bg-current animate-pulse' : 'bg-current/40'"
-                :style="{ height: `${3 + bar * 3}px`,animationDelay: `${bar * 0.15}s`,animationDuration: '0.6s',}"
-              />
             </div>
           </div>
-          <div v-else>
-            <span>播放</span>
-          </div>
-        </Button>
+        </template>
 
         <!-- Mobile: Sheet -->
         <Sheet>
@@ -254,7 +214,7 @@ import {
 
 const { user, isAuthenticated, logout } = useAuth();
 
-const navItems = [
+  const navItems = [
   { label: "帖子", icon: "lucide:file-text", to: "/posts" },
   { label: "留言板", icon: "lucide:message-square", to: "/board" },
   { label: "关于", icon: "lucide:info", to: "/about" },
