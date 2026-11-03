@@ -5,11 +5,12 @@ import About from "@/views/About.vue";
 import Login from "@/views/Login.vue";
 import Register from "@/views/Register.vue";
 import Profile from "@/views/Profile.vue";
-import MessageBoard from "@/views/MessageBoard.vue";
 import ContactPage from "@/views/ContactPage.vue";
 import Posts from "@/views/Posts.vue";
 import PostCreate from "@/views/PostCreate.vue";
 import PostDetail from "@/views/PostDetail.vue";
+import ArticleList from "@/views/ArticleList.vue";
+import ArticleDetail from "@/views/ArticleDetail.vue";
 
 const routes = [
   { path: "/", component: home },
@@ -18,11 +19,12 @@ const routes = [
   { path: "/login", component: Login, meta: { guestOnly: true } },
   { path: "/register", component: Register, meta: { guestOnly: true } },
   { path: "/profile", component: Profile, meta: { requiresAuth: true } },
-  { path: "/board", component: MessageBoard },
   { path: "/contact", component: ContactPage },
   { path: "/posts", component: Posts },
   { path: "/posts/new", component: PostCreate, meta: { requiresAuth: true } },
-  { path: "/posts/:id", component: PostDetail }
+  { path: "/posts/:id", component: PostDetail },
+  { path: "/articles", component: ArticleList },
+  { path: "/articles/:slug", component: ArticleDetail }
 ];
 
 export const router = createRouter({

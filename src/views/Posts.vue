@@ -26,9 +26,20 @@
       </div>
 
       <!-- Post list -->
-      <div class="space-y-6">
-        <TransitionGroup name="list">
-          <Card v-for="post in posts" :key="post.id" class="overflow-hidden transition-all duration-300">
+      <div>
+        <AnimatedContent
+          v-for="(post, index) in posts"
+          :key="post.id"
+          class="mb-6"
+          :distance="24"
+          :duration="0.7"
+          :delay="revealDelay(index)"
+          :threshold="0.05"
+        >
+          <SpotlightCard
+            class-name="!rounded-xl !p-0 border-border bg-white overflow-hidden"
+            spotlight-color="rgba(87, 36, 255, 0.10)"
+          >
             <!-- Images carousel -->
             <div v-if="post.images?.length" class="relative aspect-video w-full overflow-hidden bg-white">
               <div
@@ -58,7 +69,7 @@
               </div>
             </div>
 
-            <CardContent class="p-5">
+            <div class="p-5">
               <div class="flex items-start justify-between gap-3">
                 <div class="flex items-center gap-3">
                   <Avatar class="size-9">
@@ -90,9 +101,9 @@
               <p class="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground/80">
                 {{ post.content }}
               </p>
-            </CardContent>
-          </Card>
-        </TransitionGroup>
+            </div>
+          </SpotlightCard>
+        </AnimatedContent>
 
         <div
           v-if="!loading && posts.length === 0"
@@ -118,12 +129,10 @@ import { Icon } from '@iconify/vue'
 import { useAuth } from '@/composables/useAuth.js'
 import axios from 'axios'
 
-import {
-  Card,
-  CardContent,
-} from '@/components/ui/card/index.js'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar/index.js'
 import { Button } from '@/components/ui/button/index.js'
+import AnimatedContent from '@/components/AnimatedContent/AnimatedContent.vue'
+import SpotlightCard from '@/components/SpotlightCard/SpotlightCard.vue'
 
 const { user, isAuthenticated } = useAuth()
 
@@ -153,6 +162,10 @@ apiClient.interceptors.response.use(
     throw new Error(error.response.data?.message || `请求失败 (${error.response.status})`)
   }
 )
+
+function revealDelay(index) {
+  return Math.min(index, 6) * 0.06
+}
 
 function currentImageIndex(postId) {
   return imageIndices[postId] || 0
@@ -214,18 +227,3 @@ onMounted(() => {
   fetchPosts()
 })
 </script>
-
-<style>
-.list-enter-active,
-.list-leave-active {
-  transition: all 0.3s ease;
-}
-.list-enter-from {
-  opacity: 0;
-  transform: translateY(-10px);
-}
-.list-leave-to {
-  opacity: 0;
-  transform: translateX(20px);
-}
-</style>

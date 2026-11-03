@@ -41,11 +41,12 @@ onMounted(() => {
   const clipAnimation = gsap.timeline({
     scrollTrigger: {
       trigger: '#clip',
-      start: 'center center',
-      end: '+=800 center',
-      scrub: 0.5,
+      start: 'top top',
+      end: '+=500',
+      scrub: 0.3,
       pin: true,
       pinSpacing: true,
+      anticipatePin: 1,
     },
   })
 

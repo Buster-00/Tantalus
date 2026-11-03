@@ -28,7 +28,7 @@
     </div>
 
     <div class="mx-auto mt-16 max-w-2xl text-center">
-      <div class="grid gap-6 sm:grid-cols-3">
+      <div class="grid gap-6 sm:grid-cols-2">
         <div class="rounded-xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
           <Icon icon="lucide:mail" class="mx-auto mb-3 size-6 text-blue-300" />
           <p class="font-robert-medium text-sm font-semibold text-white">
@@ -45,15 +45,6 @@
           </p>
           <p class="mt-1 font-robert-regular text-xs text-white/60">
             @tantalus
-          </p>
-        </div>
-        <div class="rounded-xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
-          <Icon icon="lucide:message-circle" class="mx-auto mb-3 size-6 text-blue-300" />
-          <p class="font-robert-medium text-sm font-semibold text-white">
-            留言板
-          </p>
-          <p class="mt-1 font-robert-regular text-xs text-white/60">
-            随时给我留言
           </p>
         </div>
       </div>

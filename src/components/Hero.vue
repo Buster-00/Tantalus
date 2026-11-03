@@ -2,7 +2,7 @@
   <div class="relative h-dvh w-screen overflow-x-hidden">
     <div
       v-if="loading"
-      class="flex-center absolute z-[100] h-dvw w-screen overflow-hidden bg-violet-50"
+      class="flex-center absolute z-[100] h-dvh w-screen overflow-hidden bg-violet-50"
     >
       <div class="three-body">
         <div class="three-body__dot"></div>
@@ -13,29 +13,60 @@
 
     <div
       id="video-frame"
-      ref="vantaContainer"
-      class="relative z-10 h-dvh w-screen overflow-hidden rounded-lg bg-black"
+      class="relative z-10 h-dvh w-screen overflow-hidden rounded-lg bg-white"
     >
+      <!-- 背景：多列 SVG 交错滚动 -->
+      <SvgColumnsBg
+        :columns="9"
+        :size="120"
+        :gap-y="28"
+        :min-speed="18"
+        :max-speed="60"
+        :opacity="0.18"
+      />
+
       <div class="absolute left-0 top-0 z-40 size-full">
         <div
-          class="flex flex-col items-center justify-center h-full px-80 sm:px-100 py-10 -translate-x-[10%]"
+          class="flex flex-col items-center justify-center h-full px-80 sm:px-[25rem] py-10"
         >
-          <div class="max-w-full">
-            <h1 class="special-font hero-heading text-blue-100 split" >
-              你好，骑士团长
-            </h1>
-            <p class="mb-5 mt-8 font-robert-regular text-blue-100 text-left max-w-128 px-3 split">
-              每个人都有属于自己的一片森林，迷失的人迷失了，相逢的人会再相逢。
-            </p>
-          </div>
-
-          <div class="mb-10 w-full -translate-x-[0%]">
-            <Button
-              id="watch-trailer"
-              title="窥视内心"
-              container-class="flex justify-center items-start"
-              @click="handleHeartClick"
+          <div class="w-full max-w-3xl text-center">
+            <!-- 标题：WarpText -->
+            <WarpText
+              class="warp-fade"
+              text="大厦"
+              color="#09090b"
+              font-family="zentry"
+              :font-size="'clamp(3rem, 8vw, 8rem)'"
+              :font-weight="900"
+              letter-spacing="0"
+              :line-height="1"
+              :warp-strength="0.06"
+              :style="{ minHeight: '14rem' }"
             />
+
+            <!-- 副标题：WarpText -->
+            <WarpText
+              class="warp-fade"
+              :text="'每个人都有属于自己的一片森林，\n迷失的人迷失了，相逢的人会再相逢。'"
+              color="#3f3f46"
+              font-family="robert-regular"
+              font-size="1.125rem"
+              :font-weight="400"
+              letter-spacing="0"
+              :line-height="1.9"
+              :warp-strength="0.04"
+              :style="{ minHeight: '6rem' }"
+            />
+
+            <div class="mb-10 mt-8 flex justify-center">
+              <Magnet :padding="90" :magnet-strength="3">
+                <Button
+                  title="窥视内心"
+                  container-class="flex justify-center items-center border border-black !bg-black !text-white !rounded-md"
+                  @click="handleHeartClick"
+                />
+              </Magnet>
+            </div>
           </div>
         </div>
       </div>
@@ -44,45 +75,21 @@
 </template>
 
 <script setup>
-import { ref, watch, onMounted, onBeforeUnmount } from "vue";
+import { ref, onMounted } from "vue";
+import { useRouter } from "vue-router";
 import gsap from "gsap";
-import { ScrollTrigger, SplitText } from "gsap/all";
+import { SplitText } from "gsap/all";
 import Button from "./Button.vue";
-import VANTA from 'vanta/dist/vanta.dots.min.js';
-import * as THREE from 'three';
+import SvgColumnsBg from "./SvgColumnsBg.vue";
+import Magnet from "./Magnet/Magnet.vue";
+import SpecularButton from "./SpecularButton/SpecularButton.vue"
+import WarpText from "./WarpText/WarpText.vue";
 
-gsap.registerPlugin(ScrollTrigger);
 gsap.registerPlugin(SplitText);
 
-const hasClicked = ref(false);
+const router = useRouter();
+
 const loading = ref(false);
-const nextVdRef = ref(null);
-const isRotated = ref(false);
-const rotateAmount = ref(0);
-const vantaContainer = ref(null);
-let vantaEffect = null;
-
-const handleVantaBackground = () => {
-  const config = {
-    color: 0x3a86ff,
-    backgroundColor: 0x0a0a1a,
-    mouseControls: true,
-    touchControls: true,
-    gyroControls: false,
-    minHeight: 200.00,
-    minWidth: 1000.00,
-    scale: 1.00,
-    scaleMobile: 1.00
-  };
-
-  if (vantaContainer.value) {
-      vantaEffect = VANTA({
-        el: vantaContainer.value,
-        THREE: THREE,
-        ...config
-      });
-    }
-}
 
 const handleSplitText = () => {
   let split = SplitText.create(".split", { type: "words, chars" });
@@ -95,70 +102,26 @@ const handleSplitText = () => {
   })
 }
 
-const handleHeartClick = () => {
-  isRotated.value = !isRotated.value;
-  // 每次累加正向角度，确保始终顺时针旋转
-  rotateAmount.value += isRotated.value ? 300 : 60;
-  gsap.to("#next-video", {
-    rotate: rotateAmount.value,
+const handleWarpFadeIn = () => {
+  gsap.from(".warp-fade", {
+    autoAlpha: 0,
+    y: 40,
     duration: 1,
-    ease: "power1.inOut",
-  });
+    stagger: 0.2,
+  })
+}
+
+const handleHeartClick = () => {
+  router.push("/articles");
 };
 
-watch(hasClicked, (val) => {
-  if (!val) return;
-
-  gsap.set("#next-video", { visibility: "visible" });
-  gsap.to("#next-video", {
-    transformOrigin: "center center",
-    scale: 1,
-    width: "100%",
-    height: "100%",
-    duration: 1,
-    ease: "power1.inOut",
-    onStart: () => nextVdRef.value?.play(),
-  });
-  gsap.from("#current-video", {
-    transformOrigin: "center center",
-    scale: 0,
-    duration: 1.5,
-    ease: "power1.inOut",
-  });
-});
-
 onMounted(() => {
-  // 初始化vanta背景
-  handleVantaBackground()
-
   // 播放文字动画
   handleSplitText()
 
-  // 初始化视频帧
-  gsap.set("#video-frame", {
-    clipPath: "polygon(14% 50%, 72% 0, 88% 90%, 0 65%)",
-    borderRadius: "0% 0% 40% 10%",
-  });
-
-  // 动画视频帧
-  gsap.from("#video-frame", {
-    clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
-    borderRadius: "0% 0% 0% 0%",
-    ease: "power1.inOut",
-    scrollTrigger: {
-      trigger: "#video-frame",
-      start: "center center",
-      end: "bottom center",
-      scrub: true,
-    },
-  });
+  // 播放 WarpText 入场动画
+  handleWarpFadeIn()
 });
-
-onBeforeUnmount(() => {
-  if (vantaEffect) {
-      vantaEffect.destroy();
-    }
-})
 </script>
 
 <style scoped>

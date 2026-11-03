@@ -12,7 +12,7 @@
         <!-- Home button -->
         <router-link
           to="/"
-          class="flex h-9 w-9 items-center justify-center rounded-full bg-foreground/10 text-foreground transition-colors hover:bg-foreground/20"
+          class="flex h-9 w-9 items-center justify-center rounded-full text-foreground transition-colors"
           aria-label="homepage"
         >
           <Icon icon="lucide:home" class="h-4 w-4" />
@@ -107,7 +107,7 @@
           <SheetContent side="right">
             <SheetHeader class="mb-6">
               <SheetTitle class="special-font font-zentry text-xl">
-                  骑士团长
+                  大厦
               </SheetTitle>
               <SheetDescription>选择你想去的页面</SheetDescription>
             </SheetHeader>
@@ -214,12 +214,7 @@ import {
 
 const { user, isAuthenticated, logout } = useAuth();
 
-  const navItems = [
-  { label: "帖子", icon: "lucide:file-text", to: "/posts" },
-  { label: "留言板", icon: "lucide:message-square", to: "/board" },
-  { label: "关于", icon: "lucide:info", to: "/about" },
-  { label: "联系", icon: "lucide:mail", to: "/contact" },
-];
+const navItems = [];
 
 const userInitials = computed(() => {
   if (!user.value) return "?";

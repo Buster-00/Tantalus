@@ -59,7 +59,10 @@
       <div class="mt-24 grid grid-cols-2 gap-8 md:grid-cols-4">
         <div v-for="stat in stats" :key="stat.label" class="text-center">
           <p class="special-font font-zentry text-4xl font-black text-black md:text-5xl">
-            {{ stat.value }}
+            <template v-if="stat.text">{{ stat.text }}</template>
+            <template v-else>
+              <CountUp :to="stat.to" :duration="1.8" />{{ stat.suffix }}
+            </template>
           </p>
           <p class="mt-1 font-robert-regular text-sm text-gray-500">{{ stat.label }}</p>
         </div>
@@ -70,6 +73,7 @@
 
 <script setup>
 import { Icon } from '@iconify/vue'
+import CountUp from '@/components/CountUp/CountUp.vue'
 
 const creeds = [
   {
@@ -95,9 +99,9 @@ const creeds = [
 ]
 
 const stats = [
-  { value: '99%', label: '好评率' },
-  { value: '24/7', label: '温暖在线' },
-  { value: '∞', label: '探索无限' },
-  { value: '1', label: '颗真心' },
+  { to: 99, suffix: '%', label: '好评率' },
+  { to: 24, suffix: '/7', label: '温暖在线' },
+  { text: '∞', label: '探索无限' },
+  { to: 1, suffix: '', label: '颗真心' },
 ]
 </script>

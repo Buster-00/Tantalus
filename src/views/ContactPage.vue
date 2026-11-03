@@ -18,7 +18,7 @@
 
     <!-- 联系卡片 -->
     <div class="mx-auto max-w-5xl px-6 py-24 sm:px-10">
-      <div class="grid gap-8 md:grid-cols-3">
+      <div class="grid gap-8 md:grid-cols-2">
         <div
           v-for="item in contacts"
           :key="item.title"
@@ -32,23 +32,12 @@
           <p class="mt-3 font-robert-medium text-sm text-black">{{ item.value }}</p>
         </div>
       </div>
-
-      <!-- 留言引导 -->
-      <div class="mt-16 text-center">
-        <p class="font-robert-regular text-base text-gray-500">
-          也可以在留言板给我留言
-        </p>
-        <Button as-child class="mt-4">
-          <router-link to="/board">去留言板</router-link>
-        </Button>
-      </div>
     </div>
   </div>
 </template>
 
 <script setup>
 import { Icon } from '@iconify/vue'
-import { Button } from '@/components/ui/button/index.js'
 
 const contacts = [
   {
@@ -62,12 +51,6 @@ const contacts = [
     title: 'GitHub',
     desc: '看看我的开源项目',
     value: '@tantalus',
-  },
-  {
-    icon: 'lucide:message-circle',
-    title: '留言板',
-    desc: '在网站上给我留言',
-    value: '随时留言',
   },
 ]
 </script>
