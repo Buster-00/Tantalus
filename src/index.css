@@ -37,6 +37,22 @@ body {
     src: url("/fonts/zentry-regular.woff2") format("woff2");
   }
 
+  @font-face {
+    font-family: "barlow-condensed";
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url("/fonts/barlow-condensed-800.woff2") format("woff2");
+  }
+
+  @font-face {
+    font-family: "archivo-narrow";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("/fonts/archivo-narrow-700.woff2") format("woff2");
+  }
+
   :root {
     --background: 0 0% 100%;
     --foreground: 240 10% 3.9%;

@@ -15,13 +15,11 @@
       id="video-frame"
       class="relative z-10 h-dvh w-screen overflow-hidden rounded-lg bg-white"
     >
-      <!-- 背景：多列 SVG 交错滚动 -->
-      <SvgColumnsBg
-        :columns="9"
+      <!-- 背景：企鹅图标朝右上 45° 循环 + 中央 49 红圈 -->
+      <PenguinRunBg
         :size="120"
-        :gap-y="28"
-        :min-speed="18"
-        :max-speed="60"
+        :gap="10"
+        :speed="42"
         :opacity="0.18"
       />
 
@@ -44,19 +42,23 @@
               :style="{ minHeight: '14rem' }"
             />
 
-            <!-- 副标题：WarpText -->
-            <WarpText
-              class="warp-fade"
-              :text="'每个人都有属于自己的一片森林，\n迷失的人迷失了，相逢的人会再相逢。'"
-              color="#3f3f46"
-              font-family="robert-regular"
-              font-size="1.125rem"
-              :font-weight="400"
-              letter-spacing="0"
-              :line-height="1.9"
-              :warp-strength="0.04"
-              :style="{ minHeight: '6rem' }"
-            />
+            <!-- 副标题：打字机效果循环，不可选中复制 -->
+            <p
+              class="relative mt-6 select-none whitespace-pre-line font-archivo-narrow text-base font-bold leading-relaxed tracking-tight text-zinc-700 sm:text-lg"
+              @copy.prevent
+              @cut.prevent
+              @dragstart.prevent
+            >
+              <!-- 占位：始终按完整文案撑开两行高度，避免打字时行跳动 -->
+              <span class="invisible" aria-hidden="true">{{ SUBTITLE }}</span>
+
+              <!-- 实际打字的文字，绝对定位盖在占位之上 -->
+              <span class="absolute inset-0">
+                <span ref="subtitleRef"></span><span
+                  class="ml-0.5 inline-block h-[1.1em] w-[2px] translate-y-[0.15em] animate-pulse bg-current"
+                ></span>
+              </span>
+            </p>
 
             <div class="mb-10 mt-8 flex justify-center">
               <Magnet :padding="90" :magnet-strength="3">
@@ -75,12 +77,12 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref, onMounted, onBeforeUnmount } from "vue";
 import { useRouter } from "vue-router";
 import gsap from "gsap";
 import { SplitText } from "gsap/all";
 import Button from "./Button.vue";
-import SvgColumnsBg from "./SvgColumnsBg.vue";
+import PenguinRunBg from "./PenguinRunBg.vue";
 import Magnet from "./Magnet/Magnet.vue";
 import SpecularButton from "./SpecularButton/SpecularButton.vue"
 import WarpText from "./WarpText/WarpText.vue";
@@ -90,6 +92,43 @@ gsap.registerPlugin(SplitText);
 const router = useRouter();
 
 const loading = ref(false);
+const subtitleRef = ref(null);
+
+// 英文副标题（\n 会被 whitespace-pre-line 渲染成换行）
+const SUBTITLE = [
+  "Everyone has a forest of their own.",
+  "The lost are lost, and those who meet will meet again.",
+].join("\n");
+
+let subtitleTl = null;
+
+const handleSubtitleType = () => {
+  const el = subtitleRef.value;
+  if (!el) return;
+
+  const chars = Array.from(SUBTITLE);
+  const state = { i: 0 };
+
+  subtitleTl = gsap.timeline({
+    repeat: -1,
+    repeatDelay: 4, // 打完停留 4 秒，再从头播放
+    delay: 0.6,
+  });
+
+  subtitleTl
+    .call(() => {
+      state.i = 0;
+      el.textContent = "";
+    })
+    .to(state, {
+      i: chars.length,
+      duration: chars.length * 0.03,
+      ease: "none",
+      onUpdate: () => {
+        el.textContent = chars.slice(0, Math.floor(state.i)).join("");
+      },
+    });
+};
 
 const handleSplitText = () => {
   let split = SplitText.create(".split", { type: "words, chars" });
@@ -121,6 +160,14 @@ onMounted(() => {
 
   // 播放 WarpText 入场动画
   handleWarpFadeIn()
+
+  // 副标题打字机效果
+  handleSubtitleType()
+});
+
+onBeforeUnmount(() => {
+  subtitleTl?.kill();
+  subtitleTl = null;
 });
 </script>
 

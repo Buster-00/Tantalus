@@ -10,6 +10,8 @@ export default {
         "circular-web": ["circular-web", "sans-serif"],
         "robert-medium": ["robert-medium", "sans-serif"],
         "robert-regular": ["robert-regular", "sans-serif"],
+        "barlow-condensed": ["barlow-condensed", "sans-serif"],
+        "archivo-narrow": ["archivo-narrow", "sans-serif"],
         sans: ["General Sans", "sans-serif"],
       },
       colors: {
