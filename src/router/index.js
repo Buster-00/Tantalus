@@ -11,6 +11,7 @@ import PostCreate from "@/views/PostCreate.vue";
 import PostDetail from "@/views/PostDetail.vue";
 import ArticleList from "@/views/ArticleList.vue";
 import ArticleDetail from "@/views/ArticleDetail.vue";
+import Playground from "@/views/Playground.vue";
 
 const routes = [
   { path: "/", component: home },
@@ -24,7 +25,8 @@ const routes = [
   { path: "/posts/new", component: PostCreate, meta: { requiresAuth: true } },
   { path: "/posts/:id", component: PostDetail },
   { path: "/articles", component: ArticleList },
-  { path: "/articles/:slug", component: ArticleDetail }
+  { path: "/articles/:slug", component: ArticleDetail },
+  { path: "/playground", component: Playground }
 ];
 
 export const router = createRouter({

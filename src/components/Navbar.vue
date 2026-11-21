@@ -33,54 +33,6 @@
               <Icon icon="lucide:plus" class="size-5" />
             </router-link>
           </Button>
-
-          <DropdownMenu>
-            <DropdownMenuTrigger as-child>
-              <Button
-                variant="ghost"
-                class="hidden md:inline-flex items-center gap-2 rounded-full text-foreground"
-              >
-                <Avatar class="size-7">
-                  <AvatarFallback
-                    class="bg-primary text-xs text-primary-foreground"
-                  >
-                    {{ userInitials }}
-                  </AvatarFallback>
-                </Avatar>
-                <span class="max-w-24 truncate text-sm">{{ user.name }}</span>
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent class="w-56" align="end">
-              <DropdownMenuLabel class="font-normal">
-                <div class="flex flex-col space-y-1">
-                  <p class="text-sm font-medium leading-none">
-                    {{ user.name }}
-                  </p>
-                  <p class="text-xs leading-none text-muted-foreground">
-                    {{ user.email }}
-                  </p>
-                </div>
-              </DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem as-child>
-                <router-link
-                  to="/profile"
-                  class="flex w-full cursor-pointer items-center gap-2"
-                >
-                  <Icon icon="lucide:user" class="h-4 w-4" />
-                  个人中心
-                </router-link>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem
-                class="cursor-pointer text-destructive focus:text-destructive"
-                @click="handleLogout"
-              >
-                <Icon icon="lucide:log-out" class="h-4 w-4" />
-                退出登录
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
         </template>
         <template v-else>
           <div class="hidden md:flex items-center gap-2">
@@ -185,23 +137,13 @@
 </template>
 
 <script setup>
-import { ref, computed, watch } from "vue";
+import { ref, watch } from "vue";
 import { useWindowScroll } from "@vueuse/core";
 import { Icon } from "@iconify/vue";
 import { useAuth } from "@/composables/useAuth.js";
 
 import { Button } from "@/components/ui/button/index.js";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar/index.js";
 import { Separator } from "@/components/ui/separator/index.js";
-
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu/index.js";
 
 import {
   Sheet,
@@ -212,14 +154,9 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet/index.js";
 
-const { user, isAuthenticated, logout } = useAuth();
+const { isAuthenticated, logout } = useAuth();
 
 const navItems = [];
-
-const userInitials = computed(() => {
-  if (!user.value) return "?";
-  return user.value.name.slice(0, 2).toUpperCase();
-});
 
 const audioElementRef = ref(null);
 const navContainerRef = ref(null);

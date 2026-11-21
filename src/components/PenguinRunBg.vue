@@ -26,20 +26,6 @@
         />
       </div>
     </div>
-
-    <!-- 正中央：红色圆圈框住的 49（静止不动） -->
-    <div
-      class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-      style="opacity: 0.9"
-    >
-      <div
-        class="flex h-28 w-28 items-center justify-center rounded-full border-2 border-[#ff1a1a] text-[#ff1a1a] sm:h-36 sm:w-36 sm:border-[3px]"
-      >
-        <span class="font-archivo-narrow text-4xl font-bold leading-none sm:text-5xl">
-          49
-        </span>
-      </div>
-    </div>
   </div>
 </template>
 

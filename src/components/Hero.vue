@@ -28,19 +28,46 @@
           class="flex flex-col items-center justify-center h-full px-80 sm:px-[25rem] py-10"
         >
           <div class="w-full max-w-3xl text-center">
-            <!-- 标题：WarpText -->
-            <WarpText
-              class="warp-fade"
-              text="大厦"
-              color="#09090b"
-              font-family="zentry"
-              :font-size="'clamp(3rem, 8vw, 8rem)'"
-              :font-weight="900"
-              letter-spacing="0"
-              :line-height="1"
-              :warp-strength="0.06"
-              :style="{ minHeight: '14rem' }"
-            />
+            <!-- 49 徽标：位于标题上方 -->
+            <div class="-translate-y-20 mb-4 flex justify-center sm:mb-6" style="opacity: 0.9">
+              <div
+                class="flex h-28 w-28 items-center justify-center rounded-full border-2 border-[#ff1a1a] text-[#ff1a1a] sm:h-36 sm:w-36 sm:border-[3px]"
+              >
+                <span class="font-archivo-narrow text-4xl font-bold leading-none sm:text-5xl">
+                  49
+                </span>
+              </div>
+            </div>
+
+            <!-- 标题：WarpText + 外圈涂鸦（顺时针旋转） -->
+            <div class="relative w-full">
+              <div
+                class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 "
+                aria-hidden="true"
+                style="font-size: clamp(3rem, 8vw, 8rem); width: calc(2.5em + 20px); height: calc(2.5em + 20px)"
+              >
+                <img
+                  src="/svg/layer-3.svg"
+                  alt=""
+                  draggable="false"
+                  class="h-full w-full select-none animate-spin motion-reduce:animate-none"
+                  style="animation-duration: 18s; animation-direction: reverse"
+                />
+              </div>
+
+              <WarpText
+                class="warp-fade"
+                text="大厦"
+                color="#09090b"
+                font-family="zentry"
+                :font-size="'clamp(3rem, 8vw, 8rem)'"
+                :font-weight="900"
+                letter-spacing="0"
+                :line-height="1"
+                :warp-strength="0.06"
+                :style="{ minHeight: '14rem' }"
+              />
+            </div>
 
             <!-- 副标题：打字机效果循环，不可选中复制 -->
             <p
@@ -53,14 +80,14 @@
               <span class="invisible" aria-hidden="true">{{ SUBTITLE }}</span>
 
               <!-- 实际打字的文字，绝对定位盖在占位之上 -->
-              <span class="absolute inset-0">
+              <span class="absolute inset-0 translate-y-12">
                 <span ref="subtitleRef"></span><span
                   class="ml-0.5 inline-block h-[1.1em] w-[2px] translate-y-[0.15em] animate-pulse bg-current"
                 ></span>
               </span>
             </p>
 
-            <div class="mb-10 mt-8 flex justify-center">
+            <div class="mb-10 mt-8 flex justify-center translate-y-12">
               <Magnet :padding="90" :magnet-strength="3">
                 <Button
                   title="窥视内心"
