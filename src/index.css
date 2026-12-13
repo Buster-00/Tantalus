@@ -11,6 +11,24 @@ body {
   font-family: "General Sans", sans-serif;
 }
 
+/* Lenis 平滑滚动推荐样式 */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
 @layer base {
   @font-face {
     font-family: "circular-web";

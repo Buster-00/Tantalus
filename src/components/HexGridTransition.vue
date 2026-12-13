@@ -40,7 +40,7 @@ const props = defineProps({
   // 是否作为全屏遮罩（fixed）；false 则在父级定位容器内铺满（absolute）
   overlay: { type: Boolean, default: true },
   // 颜色 / 线宽
-  strokeColor: { type: String, default: "#17f700" },
+  strokeColor: { type: String, default: "#9ca3af" },
   strokeWidth: { type: Number, default: 0.8 },
   cellColor: { type: String, default: "#171717" },
 });

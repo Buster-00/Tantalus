@@ -33,7 +33,10 @@
               <div
                 class="flex h-28 w-28 items-center justify-center rounded-full border-2 border-[#ff1a1a] text-[#ff1a1a] sm:h-36 sm:w-36 sm:border-[3px]"
               >
-                <span class="font-archivo-narrow text-4xl font-bold leading-none sm:text-5xl">
+                <span
+                  class="inline-block animate-spin font-archivo-narrow text-4xl font-bold leading-none motion-reduce:animate-none sm:text-5xl"
+                  style="animation-direction: reverse; animation-duration: 10s"
+                >
                   49
                 </span>
               </div>
@@ -88,11 +91,14 @@
             </p>
 
             <div class="mb-10 mt-8 flex justify-center translate-y-12">
-              <Magnet :padding="90" :magnet-strength="3">
+              <Magnet
+                :padding="90"
+                :magnet-strength="3"
+                @click="handleHeartClick"
+              >
                 <Button
                   title="窥视内心"
                   container-class="flex justify-center items-center border border-black !bg-black !text-white !rounded-md"
-                  @click="handleHeartClick"
                 />
               </Magnet>
             </div>
@@ -113,6 +119,7 @@ import PenguinRunBg from "./PenguinRunBg.vue";
 import Magnet from "./Magnet/Magnet.vue";
 import SpecularButton from "./SpecularButton/SpecularButton.vue"
 import WarpText from "./WarpText/WarpText.vue";
+import { articles } from "@/lib/articles.js";
 
 gsap.registerPlugin(SplitText);
 
@@ -178,7 +185,9 @@ const handleWarpFadeIn = () => {
 }
 
 const handleHeartClick = () => {
-  router.push("/articles");
+  // 直接打开文章（当前取最新一篇），没有文章时退回列表页
+  const target = articles[0];
+  router.push(target ? `/articles/${target.slug}` : "/articles");
 };
 
 onMounted(() => {

@@ -12,6 +12,8 @@ import PostDetail from "@/views/PostDetail.vue";
 import ArticleList from "@/views/ArticleList.vue";
 import ArticleDetail from "@/views/ArticleDetail.vue";
 import Playground from "@/views/Playground.vue";
+import PageSecond from "@/pages/pageSecond.vue";
+import PageFirst from "@/pages/pageFirst.vue";
 
 const routes = [
   { path: "/", component: home },
@@ -26,7 +28,9 @@ const routes = [
   { path: "/posts/:id", component: PostDetail },
   { path: "/articles", component: ArticleList },
   { path: "/articles/:slug", component: ArticleDetail },
-  { path: "/playground", component: Playground }
+  { path: "/playground", component: Playground },
+  { path: "/pageFirst", component: PageFirst },
+  { path: "/pageSecond", component: PageSecond }
 ];
 
 export const router = createRouter({

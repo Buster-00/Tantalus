@@ -21,29 +21,15 @@
 
       <!-- Right section -->
       <div class="flex items-center gap-2">
-        <!-- Auth: Desktop -->
-        <template v-if="isAuthenticated">
-          <!-- 发布新内容 -->
-          <Button
-            size="icon"
-            as-child
-            class="hidden md:inline-flex rounded-full bg-black text-white hover:bg-black/80"
-          >
-            <router-link to="/posts/new" aria-label="发布新内容">
-              <Icon icon="lucide:plus" class="size-5" />
-            </router-link>
-          </Button>
-        </template>
-        <template v-else>
-          <div class="hidden md:flex items-center gap-2">
-            <div variant="ghost" as-child class="text-foreground">
-              <router-link to="/login">登录</router-link>
-            </div>
-            <div as-child class="ml-2">
-              <router-link to="/register">注册</router-link>
-            </div>
+        <!-- Auth: Desktop（未登录时显示登录/注册） -->
+        <div v-if="!isAuthenticated" class="hidden md:flex items-center gap-2">
+          <div variant="ghost" as-child class="text-foreground">
+            <router-link to="/login">登录</router-link>
           </div>
-        </template>
+          <div as-child class="ml-2">
+            <router-link to="/register">注册</router-link>
+          </div>
+        </div>
 
         <!-- Mobile: Sheet -->
         <Sheet>
