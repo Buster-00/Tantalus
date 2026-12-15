@@ -8,7 +8,6 @@
       <NavBar />
       <router-view class="size-full" />
       <LoadingTrans ref="loadingTransRef" @check="checkLoading"/>
-      <Footer />
     </div>
 
     <!-- 打开网页时的多边形过渡 -->
