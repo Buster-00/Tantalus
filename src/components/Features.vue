@@ -1,5 +1,5 @@
 <template>
-  <section class="bg-orange-500 pb-52">
+  <section class="bg-white pb-52">
     <div class="container mx-auto px-3 md:px-10">
       <div class="px-5 py-32">
         <p class="font-circular-web text-lg text-blue-50">

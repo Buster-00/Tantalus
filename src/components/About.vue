@@ -1,5 +1,6 @@
 <template>
-  <div id="about" class="min-h-screen w-screen">
+  <div id="about" class="relative isolate flow-root min-h-screen w-screen bg-white">
+    <AboutWaves ref="waves" class="wave-transition" />
     <div class="relative mb-8 mt-36 flex flex-col items-center gap-5">
       <p class="font-general text-sm uppercase md:text-[14px]">
         从地下的世界
@@ -17,7 +18,7 @@
       </div>
     </div>
 
-    <div class="h-dvh w-screen" id="clip">
+    <div class="relative h-dvh w-screen" id="clip">
       <div class="mask-clip-path about-image">
         <img
           src="/img/tokyoTower.jpg"
@@ -30,14 +31,34 @@
 </template>
 
 <script setup>
-import { onMounted } from 'vue'
+import AboutWaves from './AboutWaves.vue'
+import { onMounted, onBeforeUnmount, ref } from 'vue'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/all'
 import AnimatedTitle from './AnimatedTitle.vue'
 
 gsap.registerPlugin(ScrollTrigger)
 
+const waves = ref(null)
+let transition
+onBeforeUnmount(() => transition?.revert())
+
 onMounted(() => {
+  transition = gsap.matchMedia()
+  transition.add("(prefers-reduced-motion: no-preference)", () => {
+    const layer = waves.value.$el
+    gsap.fromTo(layer, { opacity: 0 }, {
+      opacity: 1,
+      ease: "none",
+      scrollTrigger: {
+        trigger: layer.parentElement,
+        start: "top bottom",
+        end: "top 55%",
+        scrub: true,
+      },
+    })
+  })
+
   const clipAnimation = gsap.timeline({
     scrollTrigger: {
       trigger: '#clip',
@@ -57,3 +78,16 @@ onMounted(() => {
   })
 })
 </script>
+<style scoped>
+.wave-transition {
+  top: -22svh;
+  background: linear-gradient(white, white) 0 0 / 100% 22svh no-repeat;
+  mask-image: linear-gradient(transparent, #000 26svh);
+}
+@media (prefers-reduced-motion: reduce) {
+  .wave-transition {
+    top: 0;
+    mask-image: linear-gradient(transparent, #000 8svh);
+  }
+}
+</style>

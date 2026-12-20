@@ -5,7 +5,7 @@
       class="transition-opacity duration-500"
       :class="booting ? 'pointer-events-none opacity-0' : 'opacity-100'"
     >
-      <NavBar />
+      <NavBar v-if="$route.path !== '/'" />
       <router-view class="size-full" />
       <LoadingTrans ref="loadingTransRef" @check="checkLoading"/>
     </div>

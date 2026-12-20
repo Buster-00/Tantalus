@@ -1,15 +1,14 @@
 <template>
-  <div class="min-h-screen bg-violet-50">
+  <div class="relative isolate min-h-screen bg-white">
+    <AboutWaves />
     <!-- Hero 区 -->
-    <div class="relative overflow-hidden bg-black px-6 py-32 sm:py-40 lg:px-8">
-      <div class="absolute -left-40 -top-40 h-80 w-80 rounded-full bg-blue-300/10 blur-3xl" />
-      <div class="absolute -bottom-40 -right-40 h-80 w-80 rounded-full bg-blue-300/10 blur-3xl" />
+    <div class="relative overflow-hidden px-6 py-32 sm:py-40 lg:px-8">
 
       <div class="relative mx-auto max-w-3xl text-center">
-        <h1 class="special-font font-zentry text-5xl font-black uppercase text-blue-100 md:text-7xl">
+        <h1 class="special-font font-zentry text-5xl font-black uppercase text-zinc-950 md:text-7xl">
           关于骑士团
         </h1>
-        <p class="mt-6 font-robert-regular text-lg leading-relaxed text-blue-100/70">
+        <p class="mt-6 font-robert-regular text-lg leading-relaxed text-zinc-600">
           每个人心中都有一片森林，也许我们从未去过，<br />
           但它一直在那里，总会在那里。
         </p>
@@ -40,11 +39,11 @@
         </div>
 
         <div class="relative">
-          <div class="rounded-2xl border border-white/20 bg-black/5 p-8 backdrop-blur-sm">
+          <div class="rounded-2xl border border-zinc-200 bg-white/85 p-8 backdrop-blur-sm">
             <h3 class="font-zentry text-xl font-semibold text-black">骑士信条</h3>
             <ul class="mt-6 space-y-4">
               <li v-for="item in creeds" :key="item.title" class="flex gap-3">
-                <Icon :icon="item.icon" class="mt-0.5 h-5 w-5 shrink-0 text-blue-300" />
+                <Icon :icon="item.icon" class="mt-0.5 h-5 w-5 shrink-0 text-zinc-700" />
                 <div>
                   <p class="font-robert-medium text-sm font-semibold text-black">{{ item.title }}</p>
                   <p class="font-robert-regular text-sm text-gray-500">{{ item.desc }}</p>
@@ -72,6 +71,7 @@
 </template>
 
 <script setup>
+import AboutWaves from '@/components/AboutWaves.vue'
 import { Icon } from '@iconify/vue'
 import CountUp from '@/components/CountUp/CountUp.vue'
 

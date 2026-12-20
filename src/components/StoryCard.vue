@@ -54,6 +54,7 @@
             id="realm-btn"
             title="加油"
             container-class="mt-5"
+            @click="scrollToTop"
           />
         </div>
       </div>
@@ -66,8 +67,27 @@ import { ref } from 'vue'
 import gsap from 'gsap'
 import Button from './Button.vue'
 import AnimatedTitle from './AnimatedTitle.vue'
+import { getLenis } from '@/lib/lenis.js'
 
 const frameRef = ref(null)
+
+// 回到顶部：用 Lenis 的 scrollTo，慢一点 + back.out 回弹缓动
+const scrollToTop = () => {
+  const lenis = getLenis()
+  if (lenis) {
+    lenis.scrollTo(0, {
+      duration: 2.4,
+      // back.out 回弹：到达顶部前会轻微冲过头再回弹
+      easing: (t) => {
+        const c1 = 1.70158
+        const c3 = c1 + 1
+        return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2)
+      },
+    })
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+}
 
 const handleMouseMove = (e) => {
   const { clientX, clientY } = e
