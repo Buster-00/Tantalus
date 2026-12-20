@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <title>49</title>
+  <circle cx="60" cy="60" r="59" fill="#e51d32"/>
+  <circle cx="60" cy="60" r="47" fill="white"/>
+  <path fill="#101216" fill-rule="evenodd" d="M24 65 43 37H54V64H59V73H54V83H44V73H24ZM34 64H44V49Z
+  M66 83 77 67C67 68 61 61 61 52A17 17 0 0 1 95 52C95 59 92 63 89 68L79 83ZM78 44A8 8 0 1 0 78 60A8 8 0 1 0 78 44Z"/>
+</svg>

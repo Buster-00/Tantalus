@@ -1,8 +1,6 @@
 <template>
     <div ref="containerRef" id="loading">
-        <svg viewBox='0 0 50 50'>
-            <circle r='25' cx='25' cy='25'></circle>
-        </svg>
+        <img class="loading-logo" src="../components/route49.svg" alt="49" />
         <p>LOADING</p>
     </div>
 </template>
@@ -47,33 +45,21 @@ defineExpose({ trans, out });
     transition: 1s ease;
 }
 
-#loading svg {
-    width: 5rem;
-    margin-bottom: 2rem;
-    overflow: visible;
-    transition: 0.3s ease;
+.loading-logo {
+    width: 6rem;
+    height: 6rem;
+    margin-bottom: 1.5rem;
+    transition: opacity 0.3s ease;
 }
 
-#loading svg circle {
-    fill: none;
-    stroke: #171717;
-    stroke-width: 12;
-    stroke-dasharray: 160;
-    stroke-dashoffset: 160;
-    transform-origin: center;
-    animation: circle_rotate 3s ease-in infinite;
+@media (prefers-reduced-motion: no-preference) {
+    #loading:not(.loading_out) .loading-logo {
+        animation: spin-logo 1.6s linear infinite;
+    }
 }
 
-@keyframes circle_rotate {
-    0% {
-        transform: rotate(0deg);
-        stroke-dashoffset: 160;
-    }
-
-    100% {
-        transform: rotate(360deg);
-        stroke-dashoffset: -160;
-    }
+@keyframes spin-logo {
+    to { transform: rotate(1turn); }
 }
 
 #loading p {
@@ -89,7 +75,7 @@ defineExpose({ trans, out });
     transform: translateY(100%);
 }
 
-.loading_out svg,
+.loading_out .loading-logo,
 .loading_out p {
     opacity: 0;
 }
