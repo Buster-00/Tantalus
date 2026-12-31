@@ -1,12 +1,6 @@
 <template>
   <section class="apple-hero" aria-label="49">
     <TransitBackdrop />
-    <nav aria-label="主导航">
-      <div class="tabs mt-10">
-        <RouterLink to="/">HOME</RouterLink>
-        <RouterLink to="/articles">ARTICLES</RouterLink>
-      </div>
-    </nav>
     <canvas
       ref="canvas"
       role="button"
@@ -26,6 +20,7 @@
 <script setup>
 import TransitBackdrop from "./TransitBackdrop.vue";
 import { onBeforeUnmount, onMounted, ref } from "vue";
+
 const canvas = ref(null);
 const badge = ref(null);
 const fallback = ref(false);
@@ -81,46 +76,6 @@ canvas {
   display: block;
   touch-action: pan-y;
 }
-nav,
-.links,
-.tabs {
-  display: flex;
-  align-items: center;
-}
-nav {
-  position: absolute;
-  inset: 2.6% 4.3% auto;
-  z-index: 1;
-  justify-content: space-between;
-  font:
-    700 clamp(12px, 1.18vw, 22px)/1 Arial,
-    sans-serif;
-  letter-spacing: -0.045em;
-}
-svg {
-  width: clamp(42px, 5.7vw, 110px);
-}
-.tabs {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #eee;
-  padding: 0.32em;
-  border-radius: 4em;
-  font-size: 0.60em;
-}
-.tabs a {
-  padding: 0.55em 1.15em;
-  border-radius: 4em;
-  font-size: 1em;
-}
-.tabs .router-link-exact-active {
-  background: black;
-  color: white;
-}
-.links {
-  gap: 3.3vw;
-}
 a:hover {
   opacity: 0.65;
 }
@@ -140,20 +95,5 @@ a:hover {
     #aaa
   );
   border-radius: 48% 48% 44% 44% / 43% 43% 57% 57%;
-}
-@media (max-width: 600px) {
-  nav {
-    font-size: 10px;
-    inset: 24px 4% auto;
-  }
-  .tabs {
-    left: 40%;
-  }
-  .tabs a {
-    padding: 0.72em 0.75em;
-  }
-  .links {
-    gap: 2vw;
-  }
 }
 </style>

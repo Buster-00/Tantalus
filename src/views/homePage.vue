@@ -1,5 +1,6 @@
 <template>
   <div class="relative">
+    <AutoHideNavBar />
     <AppleHero v-if="hero === 'apple'" />
     <MetroHero v-else />
     <About />
@@ -16,6 +17,7 @@ import StoryCard from "@/components/StoryCard.vue";
 import About from "@/components/About.vue";
 import Features from "@/components/Features.vue";
 import AppleHero from "@/components/AppleHero.vue";
+import AutoHideNavBar from "@/components/AutoHideNavBar/AutoHideNavBar.vue";
 import ExhibitionPage from "./ExhibitionPage.vue";
 
 const MetroHero = defineAsyncComponent(

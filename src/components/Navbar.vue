@@ -1,6 +1,7 @@
 <template>
   <div
     ref="navContainerRef"
+    :class="{ '-translate-y-full opacity-0': !isNavVisible }"
     class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
   >
     <!--Navigation bar  -->
@@ -124,7 +125,7 @@
 
 <script setup>
 import { ref, watch } from "vue";
-import { useWindowScroll } from "@vueuse/core";
+import { useNavVisibility } from "@/composables/useNavVisibility.js";
 import { Icon } from "@iconify/vue";
 import { useAuth } from "@/composables/useAuth.js";
 
@@ -145,10 +146,7 @@ const { isAuthenticated, logout } = useAuth();
 const navItems = [];
 
 const audioElementRef = ref(null);
-const navContainerRef = ref(null);
-const { y: currentScrollY } = useWindowScroll();
-const isNavVisible = ref(true);
-const lastScrollY = ref(0);
+const { navContainerRef, isNavVisible } = useNavVisibility();
 const isAudioPlaying = ref(false);
 const isIndicatorActive = ref(false);
 
@@ -166,27 +164,4 @@ watch(isAudioPlaying, (val) => {
   val ? audioElementRef.value.play() : audioElementRef.value.pause();
 });
 
-watch(
-  currentScrollY,
-  (y, oldY) => {
-    if (y === 0) {
-      isNavVisible.value = true;
-    } else if (y > lastScrollY.value) {
-      isNavVisible.value = false;
-    } else if (y < lastScrollY.value) {
-      isNavVisible.value = true;
-    }
-    lastScrollY.value = y;
-  },
-  { immediate: true },
-);
-
-watch(isNavVisible, (val) => {
-  if (navContainerRef.value) {
-    navContainerRef.value.style.transform = val
-      ? "translateY(0)"
-      : "translateY(-100%)";
-    navContainerRef.value.style.opacity = val ? "1" : "0";
-  }
-});
 </script>
