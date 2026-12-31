@@ -1,8 +1,8 @@
 <template>
-  <div class="relative min-h-screen w-screen overflow-x-hidden">
+  <div class="relative min-h-screen w-screen overflow-x-clip">
     <!-- 页面内容：启动过渡期间隐藏，结束后淡入 -->
     <div
-      class="transition-opacity duration-500"
+      :inert="booting" class="transition-opacity duration-500"
       :class="booting ? 'pointer-events-none opacity-0' : 'opacity-100'"
     >
       <NavBar v-if="$route.path !== '/'" />
@@ -13,7 +13,7 @@
     <!-- 打开网页时的多边形过渡 -->
     <HexGridTransition
       v-if="showTransition"
-      ref="transitionRef"
+      ref="transitionRef" style="z-index: 2"
       :overlay="true"
       :radius="50"
       :duration="0.6"
@@ -26,9 +26,9 @@
 </template>
 
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from "vue";
+import { nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 import NavBar from "./components/Navbar.vue";
-import Footer from "./components/Footer.vue";
+import { trackBoot } from "./lib/trackBoot.js";
 import HexGridTransition from "./components/HexGridTransition.vue";
 import LoadingTrans from "./pages/loadingTrans.vue";
 import { useRouter } from "vue-router";
@@ -39,19 +39,22 @@ const showTransition = ref(true);
 const booting = ref(true);
 const router = useRouter()
 
-let holdTimer = null;
-let safetyTimer = null;
+const controller = new AbortController();
+let timer;
+let removeGuard;
 
 function finishBoot() {
-  clearTimeout(safetyTimer);
-  clearTimeout(holdTimer);
+  clearTimeout(timer);
+  controller.abort();
+  document.getElementById("boot-screen")?.remove();
   booting.value = false;
   showTransition.value = false;
 }
 
 function onTransitionComplete() {
-  // 蜂窝铺满后稍作停留，再淡出露出主页
-  holdTimer = setTimeout(() => transitionRef.value?.hide(), 250);
+  document.getElementById("boot-screen")?.remove();
+  booting.value = false;
+  transitionRef.value?.hide();
 }
 
 function onTransitionHidden() {
@@ -59,38 +62,25 @@ function onTransitionHidden() {
 }
 
 function checkLoading() {
-  let timer = setInterval(() => {
-    if (document.readyState === "complete") {
-      clearInterval(timer);
-      loadingTransRef.value.out()
-    }
-  }, 300);
+  loadingTransRef.value?.out();
 }
 
-onMounted(() => {
-  // 子组件在其 onMounted 里已完成 layout，这里直接播放
+onMounted(async () => {
+  await router.isReady();
+  await nextTick();
+  if (controller.signal.aborted) return;
+  removeGuard = router.beforeEach((to, from, next) => loadingTransRef.value?.trans(next));
+  timer = setTimeout(finishBoot, 30000);
+  await trackBoot(router.currentRoute.value, controller.signal);
+  if (controller.signal.aborted) return;
+  clearTimeout(timer);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return finishBoot();
+  timer = setTimeout(finishBoot, 4000);
   transitionRef.value?.play();
-  // 兜底：万一过渡没正常结束，最多 4 秒后也进入主页
-  safetyTimer = setTimeout(finishBoot, 4000);
-
-  // 绑定router跳转行为
-  router.beforeEach((to, from, next) => {
-    loadingTransRef.value.trans(next)
-  })
 });
 
 onBeforeUnmount(() => {
-  clearTimeout(holdTimer);
-  clearTimeout(safetyTimer);
+  removeGuard?.();
+  finishBoot();
 });
 </script>
-
-<style scoped>
-body {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  height: 100vh;
-}
-</style>

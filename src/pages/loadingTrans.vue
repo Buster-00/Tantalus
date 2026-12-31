@@ -1,5 +1,5 @@
 <template>
-    <div ref="containerRef" id="loading">
+    <div ref="containerRef" id="loading" class="loading_out">
         <img class="loading-logo" src="../components/route49.svg" alt="49" />
         <p>LOADING</p>
     </div>

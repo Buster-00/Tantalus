@@ -7,6 +7,31 @@
     <title>生存战略</title>
   </head>
   <body>
+    <style>
+      html:has(#boot-screen) { overflow: hidden; }
+      #boot-screen {
+        position: fixed; inset: 0; z-index: 1; display: grid; place-items: center;
+        background: #f7f7f7; color: #171717; font: 600 12px/1.4 monospace;
+      }
+      #boot-screen section { width: min(68vw, 320px); }
+      #boot-screen img { display: block; margin: 0 auto 36px; }
+      #boot-screen header { display: flex; justify-content: space-between; letter-spacing: .12em; }
+      #boot-track { margin-top: 12px; height: 3px; background: #ddd; overflow: hidden; }
+      #boot-fill { height: 100%; background: currentColor; transform-origin: left; transform: scaleX(0); }
+      @media (prefers-reduced-motion: no-preference) {
+        #boot-screen img { animation: boot-spin 3s linear infinite; }
+        #boot-screen:not([aria-valuenow]) #boot-fill { animation: boot-scan 1.2s ease-in-out infinite; }
+      }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+      @keyframes boot-scan { from { transform: translateX(-25%) scaleX(.25); } to { transform: translateX(100%) scaleX(.25); } }
+    </style>
+    <div id="boot-screen" role="progressbar" aria-label="页面加载进度">
+      <section>
+        <img src="/src/components/route49.svg" width="84" height="84" alt="" />
+        <header>LOADING <span id="boot-value">…</span></header>
+        <div id="boot-track"><div id="boot-fill"></div></div>
+      </section>
+    </div>
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
   </body>
