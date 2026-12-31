@@ -3,6 +3,7 @@
     <AppleHero v-if="hero === 'apple'" />
     <MetroHero v-else />
     <About />
+    <ExhibitionPage />
     <Features />
     <StoryCard />
   </div>
@@ -15,6 +16,7 @@ import StoryCard from "@/components/StoryCard.vue";
 import About from "@/components/About.vue";
 import Features from "@/components/Features.vue";
 import AppleHero from "@/components/AppleHero.vue";
+import ExhibitionPage from "./ExhibitionPage.vue";
 
 const MetroHero = defineAsyncComponent(
   () => import("@/components/MetroHero/MetroHero.vue"),
