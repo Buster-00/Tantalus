@@ -22,9 +22,10 @@
       <div class="mask-clip-path about-image">
         <img
           src="/img/tokyoTower.jpg"
-          alt="Background"
+          alt="东京塔"
           class="absolute left-0 top-0 size-full object-cover"
         />
+        <div class="tower-fade" aria-hidden="true" />
       </div>
     </div>
   </div>
@@ -73,12 +74,24 @@ onMounted(() => {
 
   clipAnimation.to('.mask-clip-path', {
     width: '100vw',
-    height: '100vh',
+    height: '100dvh',
     borderRadius: 0,
   })
+  clipAnimation.fromTo('#clip .tower-fade',
+    { opacity: 0 },
+    { opacity: 1, ease: 'sine.inOut', duration: 0.25 },
+    '-=0.25',
+  )
 })
 </script>
 <style scoped>
+.tower-fade {
+  position: absolute;
+  inset: auto 0 0;
+  height: 38%;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgb(255 255 255 / 12%) 25%, rgb(255 255 255 / 78%) 72%, white 98%);
+}
 .wave-transition {
   top: -22svh;
   background: linear-gradient(white, white) 0 0 / 100% 22svh no-repeat;
